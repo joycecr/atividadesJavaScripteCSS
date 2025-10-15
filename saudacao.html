@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saudação Interativa</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #6dd5fa, #2980b9);
+            color: #333;
+            text-align: center;
+            padding: 50px;
+        }
+        h1 {
+            color: #fff;
+            margin-bottom: 30px;
+        }
+        .container {
+            background-color: #fff;
+            max-width: 400px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        } 
+        input[type="text"] {
+            width: 80%;
+            padding: 10px;
+            font-size: 16px;
+            border: 2px solid #2980b9;
+            border-radius: 8px;
+            outline: none;
+            transition: 0.3s;
+        }
+        input[type="text"]:focus {
+            border-color: #1b4f72;
+            box-shadow: 0 0 5px rgba(41, 128, 185, 0.5);
+        }
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #2980b9;
+            color:white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        button:hover {
+            background-color: #1b4f72;
+            transform: scale(1.05);
+        }
+        p {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: 500;
+            color:#2c3e50;
+        }
+
+    </style>
+</head>
+<body>
+    <h>Exercício: Saudação Interativa</h>
+    <div class ="container">
+    <input type="text" id="nome" placeholder="Digite seu nome">
+    <button id="saudar">Saudar</button>
+    <p id="mensagem"></p>
+    </div>
+    <script>
+        const inputNome = document.getElementById('nome');
+        const buttonSaudar = document.getElementById('saudar');
+        const paragrafoMensagem = document.getElementById('mensagem');
+
+        buttonSaudar.addEventListener('click', () => {
+            const nomeDigitado = inputNome.value.trim();
+            if (nomeDigitado === ""){
+                paragrafoMensagem.textContent = "Por favor, digite seu nome.";
+            }
+            else {
+                paragrafoMensagem.textContent = `Olá, ${nomeDigitado}! Seja bem-vindo(a)!`;
+            }
+        })
+    </script>
+</body>
+</html>

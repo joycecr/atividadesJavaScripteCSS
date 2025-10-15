@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Tarefas</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #222;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            height: 100vh;
+            padding: 40px;
+        }
+        h2 {
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+        .container {
+            background-color: #333;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow:0 0 10px #000;
+            width: 400px;
+            text-align: center;
+        }
+        input {
+            width: 70%;
+            padding: 8px;
+            border: none;
+            border-radius: 5px;
+            margin-right: 10px;
+            outline: none;
+        }
+        button {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+            margin-top: 20px;
+            text-align: left;
+        }
+        li {
+            background-color: #444;
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Lista de Tarefas</h2>
+    <div class="container">
+        <input type="text" id="tarefaInput" placeholder="Digite uma tarefa">
+        <button id="adicionarBtn">Adicionar Tarefa</button>
+        <ul id="listaTarefas"></ul>
+    </div>
+
+    <script>
+        const input = document.getElementById("tarefaInput");
+        const botao = document.getElementById("adicionarBtn");
+        const lista = document.getElementById("listaTarefas");
+
+        botao.addEventListener("click", () => {
+            const textoTarefa = input.value.trim();
+
+            if(textoTarefa !== "") {
+                const novoItem = document.createElement("li");
+                novoItem.textContent = textoTarefa;
+                lista.appendChild(novoItem);
+                input.value = "";
+                input.focus();
+            }
+            else {
+                alert("Por favor, digite uma tarefa antes de adicionar!")
+            }
+
+        });
+    </script>
+    
+</body>
+</html>

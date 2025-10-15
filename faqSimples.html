@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ Simples</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #222;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            height: 100vh;
+            padding: 40px;
+        }
+        h2 {
+            margin-bottom: 20px;
+            color: #4CAF50;
+        }
+        .faq-item {
+            background-color: #333;
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            width: 400px;
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .faq-item:hover {
+            background-color: #3d3d3d;
+        }
+        h3 {
+            margin: 0;
+        }
+        .resposta {
+            margin-top: 10px;
+            line-height: 1.4;
+        }
+        .escondido {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h2>FAQ - Perguntas Frequentes</h2>
+    <div class="faq-item">
+        <h3 id="pergunta1">O que é DOM?</h3>
+        <div id="resposta1" class="resposta escondido">
+            O DOM (Document Object Model) é uma representação da estrutura de um documento HTML. 
+            Ele permite que o JavaScript acesse e modifique elementos, estilos e conteúdo da página.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <h3 id="pergunta2">O que é JavaScript?</h3>
+        <div id="resposta2" class="resposta escondido">
+             JavaScript é uma linguagem de programação usada para tornar páginas web interativas e dinâmicas.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <h3 id="pergunta3">O que é CSS?</h3>
+        <div id="resposta3" class="resposta escondido">
+            CSS (Cascading Style Sheets) é o que define o estilo e o layout dos elementos em uma página HTML.
+        </div>
+    </div>
+
+    <script>
+        const perguntas = document.querySelectorAll(".faq-item h3");
+        perguntas.forEach(pergunta => {
+            pergunta.addEventListener("click", () => {
+                const resposta = pergunta.nextElementSibling;
+                resposta.classList.toggle("escondido");
+            });
+        });
+    </script>
+    
+</body>
+</html>
